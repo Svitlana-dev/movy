@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0F1F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Мови">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Мови — English і Português</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0A0F1F; --bg2:#10172B; --surface:#141C33; --surface2:#1C2644; --line:#28345A;
+    --text:#F2F5FF; --muted:#A6B1D3; --faint:#6F7BA3;
+    --violet:#8B7CFF; --cyan:#3DD6F5; --lime:#B6F36B; --coral:#FF7A8A; --amber:#FFC857; --green:#3DDC97; --blue:#3DA9FC;
+    --grad:linear-gradient(90deg,#8B7CFF,#3DD6F5);
+    --disp:"Unbounded",system-ui,sans-serif; --body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --nav:64px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:radial-gradient(120% 60% at 50% -10%,#1A2350 0%,var(--bg) 55%) fixed,var(--bg);color:var(--text);font-family:var(--body);
+    line-height:1.45;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top);padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 8px)}
+  body.lock{overflow:hidden}
+  input,button{font:inherit;color:inherit}
+  button{cursor:pointer;touch-action:manipulation}
+  button[disabled]{opacity:.4;cursor:default}
+  b{font-weight:700}
+  .wrap{max-width:560px;margin:0 auto;padding:8px 16px 24px}
+
+  /* Шапка */
+  #top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:10px 16px;
+    background:linear-gradient(var(--bg) 70%,transparent)}
+  #back{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:20px;display:none;flex-shrink:0}
+  #back.on{display:block}
+  #ttl{flex:1;min-width:0;font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #langb{width:44px;height:40px;border-radius:12px;border:1px solid var(--violet);background:rgba(139,124,255,.15);font-family:var(--disp);font-weight:700;font-size:13px;padding:0;flex-shrink:0}
+  .lgc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;background:var(--surface)}
+  .lgc.on{border-color:var(--violet);background:linear-gradient(120deg,rgba(139,124,255,.2),transparent 70%),var(--surface)}
+  .lgc .f{font-size:40px} .lgc .t{flex:1} .lgc b{display:block;font-family:var(--disp);font-size:18px} .lgc span{font-size:13px;color:var(--muted)}
+  #streak{font-size:14px;font-weight:700;padding:6px 11px;border-radius:20px;background:rgba(255,200,87,.12);color:var(--amber);white-space:nowrap}
+
+  /* Картки */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+  .card.glow{background:linear-gradient(160deg,rgba(139,124,255,.18),rgba(61,214,245,.06) 60%),var(--surface);border-color:#3A3F7A}
+  h2{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.01em;margin:0 0 12px}
+  h3{font-family:var(--disp);font-weight:700;font-size:17px;margin:0 0 6px}
+  .sec{font-size:12px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.1em;margin:20px 4px 10px}
+  .mut{color:var(--muted);font-size:13.5px}
+  .row{display:flex;align-items:center;gap:10px}
+  .sp{justify-content:space-between}
+  .big{font-family:var(--disp);font-weight:800;font-size:34px;line-height:1}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:14px;font-weight:700;font-size:15.5px;background:var(--grad);color:#0A0F1F}
+  .btn.sec2{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+  .btn.ok{background:var(--green);color:#062317} .btn.bad{background:var(--coral);color:#2A070C} .btn.mid{background:var(--amber);color:#2A1D02}
+  .btns{display:flex;gap:8px;margin-top:12px} .btns .btn{flex:1}
+  .btn small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface2);border-radius:20px;padding:7px 12px;font-size:13px;font-weight:600}
+  .chip.on{background:var(--violet);border-color:var(--violet);color:#0A0F1F}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+
+  /* Лінія прогресу з відсотком */
+  .pb{position:relative;height:24px;border-radius:12px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+  .pb i{position:absolute;left:0;top:0;bottom:0;border-radius:12px;background:var(--grad);transition:width .5s}
+  .pb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;color:#fff;
+    text-shadow:0 1px 3px rgba(0,0,0,.6);font-family:var(--disp)}
+  .pb.sm{height:16px} .pb.sm span{font-size:10px}
+  .lv{margin-bottom:12px}
+  .lv .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .lv .top b{font-family:var(--disp);font-size:15px}
+  .lock{opacity:.45}
+
+  /* Теми */
+  .tp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;
+    background:linear-gradient(120deg,color-mix(in srgb,var(--h) 20%,transparent),transparent 65%),var(--surface)}
+  .tp .em{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:25px;flex-shrink:0;
+    background:color-mix(in srgb,var(--h) 26%,transparent);border:1px solid color-mix(in srgb,var(--h) 55%,transparent)}
+  .tp .tx{flex:1;min-width:0}
+  .tp .nm{font-weight:700;font-size:15px;margin-bottom:5px}
+  .tp .mm{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px}
+  .tp .pb i{background:var(--h)}
+
+  /* Слова */
+  .wr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--line);padding:10px 2px}
+  .wr:first-of-type{border-top:none}
+  .wr .e{font-size:22px;width:30px;text-align:center}
+  .wr .t{flex:1;min-width:0}
+  .wr .t b{font-size:15.5px} .wr .t div{font-size:13px;color:var(--muted)}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex-shrink:0}
+  .subh{font-size:12px;font-weight:700;color:var(--h,var(--violet));text-transform:uppercase;letter-spacing:.08em;margin:16px 2px 4px}
+
+  /* Велика картка слова */
+  .wc{text-align:center;padding:22px 18px 18px}
+  .wc .em{font-size:64px;line-height:1.1;margin-bottom:6px}
+  .wc .en{font-family:var(--disp);font-weight:800;font-size:32px;letter-spacing:-.02em;line-height:1.1}
+  .wc .ipa{color:var(--muted);font-size:15px;margin-top:6px}
+  .wc .ua{font-size:20px;font-weight:600;margin-top:10px}
+  .say{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);font-size:19px;margin-top:10px}
+  .assoc{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(255,200,87,.1);border-left:3px solid var(--amber);font-size:15.5px;text-align:left}
+  .assoc b{color:var(--amber);font-family:var(--disp);font-size:14.5px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--surface2);color:var(--muted);margin:10px 3px 0}
+  .lnk{font-size:13px;margin-top:10px;color:var(--muted)}
+  .lnk span{display:inline-block;margin:3px;padding:4px 9px;border-radius:9px;border:1px solid var(--line)}
+  .hidden{visibility:hidden}
+  .ctr{font-size:12.5px;color:var(--faint);text-align:center;margin:4px 0 10px}
+
+  /* Вправи */
+  .task{font-size:13px;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}
+  .prompt{font-size:17px;margin:8px 0 4px}
+  .prompt b{color:var(--lime)}
+  .ans{min-height:58px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0}
+  .ans.ok{border-color:var(--green);border-style:solid;background:rgba(61,220,151,.08)}
+  .ans.no{border-color:var(--coral);border-style:solid;background:rgba(255,122,138,.08)}
+  .tiles{display:flex;flex-wrap:wrap;gap:8px}
+  .tile{border:1px solid #3A4675;background:var(--surface2);border-radius:12px;padding:10px 13px;font-size:16px;font-weight:600;box-shadow:0 2px 0 #0B1022}
+  .tile.used{opacity:.2}
+  .tile.in{background:#2A2F66;border-color:var(--violet)}
+  .fb{margin-top:12px;font-size:15px;padding:12px 14px;border-radius:14px}
+  .fb.ok{background:rgba(61,220,151,.12);color:#9BF0C9} .fb.no{background:rgba(255,122,138,.12);color:#FFC2CA}
+  .fb b{color:var(--text)}
+  .inp{width:100%;background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:18px;font-weight:600}
+  .inp:focus{outline:none;border-color:var(--violet)}
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:13px 14px;font-size:16px;font-weight:600;margin-bottom:8px}
+  .opt.ok{border-color:var(--green);background:rgba(61,220,151,.15)} .opt.no{border-color:var(--coral);background:rgba(255,122,138,.15)}
+  .exc{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;
+    background:linear-gradient(120deg,color-mix(in srgb,var(--h) 18%,transparent),transparent 70%),var(--surface)}
+  .exc .em{font-size:30px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--h) 22%,transparent);flex-shrink:0}
+  .exc b{font-size:15.5px;display:block}
+  .exc span{font-size:13px;color:var(--muted)}
+  .pic{font-size:44px;letter-spacing:4px;text-align:center;margin:8px 0}
+
+  .kindb{margin-top:12px;text-align:left;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--k) 14%,transparent);border-left:3px solid var(--k);font-size:13.5px;color:var(--muted)}
+  .kindb b{display:block;color:var(--k);font-size:14px;margin-bottom:2px}
+  .acc{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:13px 14px;margin-bottom:8px}
+  .acc b{display:block;font-family:var(--disp);font-size:15px} .acc span{font-size:12.5px;color:var(--muted)}
+  .acc.on{border-color:var(--violet);background:linear-gradient(120deg,rgba(139,124,255,.18),transparent 70%),var(--surface)}
+  .acc .cnt{font-family:var(--disp);font-size:13px;color:var(--text);white-space:nowrap}
+  .ck{border-top:1px solid var(--line);padding:9px 0}
+  .ck .q b{font-size:16px;font-family:var(--disp)} .ck .q span{font-size:12.5px;color:var(--faint)}
+  .ck.on .q b{color:var(--green)}
+  .ckans{margin-top:6px;font-size:16.5px;font-weight:600;color:var(--lime)}
+  /* Уроки */
+  .ls{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:18px;padding:13px;margin-bottom:10px;background:var(--surface)}
+  .ls .em{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--h) 22%,transparent);border:1px solid color-mix(in srgb,var(--h) 60%,transparent);flex-shrink:0}
+  .ls .tx{flex:1;min-width:0} .ls b{display:block;font-size:15.5px} .ls span{font-size:13px;color:var(--muted)}
+  .ls .st{font-size:20px}
+  .ls.cur{border-color:var(--h);box-shadow:0 0 0 3px color-mix(in srgb,var(--h) 25%,transparent)}
+  .steps{display:flex;gap:5px;margin:4px 0 14px}
+  .steps i{flex:1;height:5px;border-radius:3px;background:var(--surface2)}
+  .steps i.on{background:var(--h)}
+  .lb p{font-size:16px;margin:0 0 12px}
+  .lb p b,.lb td b{color:var(--h)}
+  .fx{font-family:var(--disp);font-size:14px;font-weight:500;padding:12px 14px;border-radius:14px;margin:0 0 12px;
+    background:color-mix(in srgb,var(--h) 14%,transparent);border:1px solid color-mix(in srgb,var(--h) 45%,transparent)}
+  .fx b{color:var(--h)}
+  .exl{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+  .exl .t{flex:1} .exl .t div:first-child{font-weight:600;font-size:16px} .exl .t div+div{font-size:13.5px;color:var(--muted)}
+  .exl .say{margin:0;width:38px;height:38px;font-size:16px;flex-shrink:0}
+  table.tb{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:14.5px}
+  table.tb td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+  table.tb tr:first-child td{border-top:none}
+  table.tb td:first-child{font-weight:700;white-space:nowrap}
+  .tipb{padding:12px 14px;border-radius:14px;background:rgba(61,214,245,.1);border-left:3px solid var(--cyan);font-size:14.5px;margin:0 0 12px}
+  .warnb{padding:12px 14px;border-radius:14px;background:rgba(255,122,138,.1);border-left:3px solid var(--coral);font-size:14.5px;margin:0 0 12px}
+  .snd{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+  .snd .sy{font-family:"Times New Roman",serif;font-size:26px;width:56px;text-align:center;color:var(--h)}
+  .snd .t{flex:1} .snd .t b{font-size:16px} .snd .t div{font-size:13px;color:var(--muted)}
+  .snd .say{margin:0;width:38px;height:38px;font-size:16px}
+
+  /* Пам'ять */
+  .chart svg{display:block;width:100%;height:auto}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .stats div{background:var(--surface2);border-radius:14px;padding:10px;text-align:center}
+  .stats b{display:block;font-family:var(--disp);font-size:20px}
+  .stats span{font-size:11.5px;color:var(--muted)}
+  .fc{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:10px}
+  .fc div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--faint)}
+  .fc i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--violet);min-height:3px}
+
+  /* Навігація */
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:rgba(10,15,31,.94);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .tabs button{flex:1;height:var(--nav);background:none;border:none;color:var(--faint);font-size:10.5px;font-weight:700;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+  .tabs .ic{font-size:21px;line-height:1}
+  .tabs button.on{color:var(--text)}
+  .tabs button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--grad)}
+  .tabs .nb{position:absolute;top:7px;left:56%;min-width:17px;height:17px;border-radius:9px;background:var(--coral);color:#fff;font-size:10px;line-height:17px;padding:0 4px}
+  #toast{position:fixed;left:50%;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 18px);transform:translateX(-50%) translateY(10px);
+    background:var(--text);color:var(--bg);font-weight:700;padding:11px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;
+    transition:.2s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%)}
+  textarea.inp{font-size:12px;font-family:ui-monospace,monospace;height:120px;font-weight:400}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="top"><button id="back" aria-label="Назад">‹</button><div id="ttl"></div><div id="streak"></div><button id="langb" aria-label="Змінити мову"></button></header>
+<main class="wrap" id="view"></main>
+<nav class="tabs" id="tabs">
+  <button data-tab="home"><span class="ic">🏠</span>Головна</button>
+  <button data-tab="words"><span class="ic">📚</span>Слова</button>
+  <button data-tab="review"><span class="ic">🔁</span>Повтор<span class="nb" id="nb" hidden></span></button>
+  <button data-tab="practice"><span class="ic">🏋️</span>Практика</button>
+  <button data-tab="rules"><span class="ic">📘</span>Правила</button>
+</nav>
+<div id="toast"></div>
+<input type="file" id="file" accept="application/json,.json" hidden>
+
+<script src="words-a2.js"></script>
+<script src="words.js"></script>
+<script src="practice.js"></script>
+<script src="grammar.js"></script>
+<script src="pt-words.js"></script>
+<script src="pt-practice.js"></script>
+<script src="pt-grammar.js"></script>
+<script>
+// Мови в застосунку: у кожної свої слова, уроки, вправи і свій окремий прогрес
+const LANGS = {
+  en: { id: 'en', name: 'English', flag: '🇬🇧', sub: 'Англійська', levels: LEVELS, lessons: LESSONS, drill: DRILL, key: 'eng:v1', voice: /en-GB/i, vfb: /^en/i, vlang: 'en-GB', exs: ['tenses', 'there', 'compare', 'dict', 'emoji'] },
+  pt: { id: 'pt', name: 'Português', flag: '🇵🇹', sub: 'Португальська (Португалія)', levels: PT_LEVELS, lessons: PT_LESSONS, drill: PT_DRILL, key: 'por:v1', voice: /pt-PT/i, vfb: /^pt/i, vlang: 'pt-PT', exs: ['tenses', 'dict', 'emoji'] },
+};
+</script>
+<script>
+(function(){
+'use strict';
+let LANG = 'en'; try { LANG = localStorage.getItem('lang') || 'en'; } catch(e){}
+const LG = LANGS[LANG] || LANGS.en; LANG = LG.id;
+const LEVELS = LG.levels, LESSONS = LG.lessons;
+const $ = id => document.getElementById(id), view = $('view');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const MIN = 6e4, HOUR = 36e5, DAY = 864e5;
+const pad = n => String(n).padStart(2, '0');
+const dstr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => dstr(new Date());
+
+/* ================= Крива забування: інтервали повторення ================= */
+// 20 хв → 1 день → 3 → 7 → 14 → 30 → 60 → 120 днів. Кожне вчасне повторення робить спад пам'яті повільнішим.
+const INT = [20 * MIN, DAY, 3 * DAY, 7 * DAY, 14 * DAY, 30 * DAY, 60 * DAY, 120 * DAY];
+const KEEP = .85;                                   // у момент повторення в пам'яті ~85%
+const stab = s => INT[s - 1] / -Math.log(KEEP);
+const fmtIv = ms => ms < HOUR ? `${Math.round(ms / MIN)} хв` : ms < DAY ? `${Math.round(ms / HOUR)} год` : `${Math.round(ms / DAY)} дн.`;
+
+/* ================= Слова ================= */
+const W = [], WBY = {}, TOP = {};
+LEVELS.forEach(L => L.topics.forEach(t => {
+  TOP[t.id] = { ...t, lv: L.id, words: [] };
+  t.subs.forEach((s, si) => s.w.forEach(line => {
+    const f = line.split('|');
+    const w = { en: f[0].trim(), ipa: f[1], say: f[2], ua: f[3], as: f[4], em: f[5], mode: f[6], lv: L.id, t: t.id, sub: si,
+      links: (f[8] || '').split(',').filter(Boolean).map(x => { const [en, ty, ua] = x.split(':'); return { en, ty, ua }; }) };
+    W.push(w); TOP[t.id].words.push(w);
+    if (!WBY[w.en]) WBY[w.en] = w;
+  }));
+}));
+const LV = LEVELS.map(L => ({ ...L, words: W.filter(w => w.lv === L.id) }));
+
+/* ================= Стан ================= */
+const KEY = LG.key;
+let S;
+function fresh(){ return { v: 1, w: {}, les: {}, day: { d: today(), nw: 0, rv: 0 }, streak: { last: '', n: 0 }, goal: 10, edits: {}, only: true }; }
+function load(){
+  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.w) return Object.assign(fresh(), d); } catch(e){}
+  return fresh();
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ toast('⚠️ Не вдалося зберегти'); } }
+S = load();
+const V = w => { const e = S.edits[w.en]; return e ? { ...w, ...e } : w; };
+const st = w => S.w[w.en];
+const learned = w => !!S.w[w.en];
+function R(w, now = Date.now()){ const x = st(w); return x ? Math.exp(-(now - x.l) / stab(x.s)) : 0; }
+function dayRoll(){ if (S.day.d !== today()) S.day = { d: today(), nw: 0, rv: 0 }; }
+function activity(){
+  const t = today(); if (S.streak.last === t) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  S.streak.n = S.streak.last === dstr(y) ? S.streak.n + 1 : 1; S.streak.last = t;
+}
+function schedule(w, g){
+  const now = Date.now(), x = S.w[w.en] || { s: 0, n: 0, b: 0 };
+  if (g === 'new') x.s = 1;
+  else if (g === 'know') x.s = 4;
+  else if (g === 'good') x.s = Math.min(INT.length, x.s + 1);
+  else if (g === 'hard') x.s = Math.max(1, x.s);
+  else if (g === 'again'){ x.s = 1; x.b++; }
+  const iv = g === 'hard' ? Math.max(10 * MIN, INT[x.s - 1] * .5) : g === 'again' ? 10 * MIN : INT[x.s - 1];
+  x.d = now + iv; x.l = now; x.n++;
+  S.w[w.en] = x; dayRoll(); activity();
+  if (g === 'new' || g === 'know') S.day.nw++; else S.day.rv++;
+  save();
+}
+const nextIv = (w, g) => { const x = st(w) || { s: 0 }; const s = g === 'good' ? Math.min(INT.length, x.s + 1) : Math.max(1, x.s); return g === 'hard' ? Math.max(10 * MIN, INT[s - 1] * .5) : g === 'again' ? 10 * MIN : INT[s - 1]; };
+const uniq = list => { const seen = new Set(); return list.filter(w => !seen.has(w.en) && seen.add(w.en)); };
+const dueList = () => { const now = Date.now(); return uniq(W).filter(w => st(w) && st(w).d <= now).sort((a, b) => st(a).d - st(b).d); };
+const pct = (a, b) => b ? a / b * 100 : 0;
+function topicStats(t){
+  const ws = uniq(t.words), n = ws.length, l = ws.filter(learned).length, now = Date.now();
+  return { n, l, p: pct(l, n), mem: pct(ws.reduce((s, w) => s + R(w, now), 0), n) };
+}
+function lvStats(L){ const ws = uniq(L.words); return { n: ws.length, l: ws.filter(learned).length }; }
+
+/* ================= Озвучка ================= */
+let voice = null;
+function pickVoice(){ const vs = speechSynthesis.getVoices(); voice = vs.find(v => LG.voice.test(v.lang)) || vs.find(v => LG.vfb.test(v.lang)) || null; }
+if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(t, rate = .9){
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : LG.vlang; if (voice) u.voice = voice; u.rate = rate;
+  speechSynthesis.speak(u);
+}
+
+/* ================= Навігація ================= */
+let tab = 'home', stack = [];
+const SCREENS = {};
+function go(s, p = {}, root){
+  if (root) stack = [];
+  stack.push({ s, p });
+  if (!root) try { history.pushState({ d: stack.length }, ''); } catch(e){}
+  render(); scrollTo(0, 0);
+}
+function back(){ if (stack.length > 1){ stack.pop(); render(); scrollTo(0, 0); } }
+window.addEventListener('popstate', () => { if (stack.length > 1){ stack.pop(); render(); scrollTo(0, 0); } });
+$('langb').textContent = LG.id.toUpperCase();
+$('langb').onclick = () => go('lang');
+$('back').onclick = () => { try { history.back(); } catch(e){ back(); } };
+$('tabs').onclick = e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  tab = b.dataset.tab; go(tab, {}, true);
+};
+function render(){
+  const cur = stack[stack.length - 1];
+  document.querySelectorAll('#tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  $('back').classList.toggle('on', stack.length > 1);
+  $('streak').textContent = S.streak.n && (S.streak.last === today() || isYesterday(S.streak.last)) ? `🔥 ${S.streak.n}` : '🔥 0';
+  const n = dueList().length; $('nb').hidden = !n; $('nb').textContent = n > 99 ? '99+' : n;
+  SCREENS[cur.s](cur.p);
+}
+const isYesterday = d => { const y = new Date(); y.setDate(y.getDate() - 1); return d === dstr(y); };
+const title = t => { $('ttl').textContent = t; document.title = t + ' · ' + LG.name; };
+function pbar(p, col, sm){ const v = clamp(p, 0, 100); return `<div class="pb ${sm ? 'sm' : ''}"><i style="width:${v.toFixed(1)}%;${col ? `background:${col}` : ''}"></i><span>${Math.round(v)}%</span></div>`; }
+
+/* ================= ГОЛОВНА ================= */
+SCREENS.home = () => {
+  title('Головна'); dayRoll();
+  const due = dueList().length, now = Date.now();
+  // поточний рівень — перший, де вивчено менше 90%
+  const lvs = LV.filter(l => l.words.length), L1 = lvs.find(l => { const s = lvStats(l); return s.l < s.n * .9; }) || lvs[lvs.length - 1], ls = lvStats(L1);
+  const others = lvs.filter(l => l !== L1);
+  const lw = uniq(W).filter(learned), mem = lw.length ? lw.reduce((s, w) => s + R(w, now), 0) / lw.length * 100 : 0;
+  const strong = lw.filter(w => st(w).s >= 5).length;
+  const tps = Object.values(TOP).filter(t => t.words.length).map(t => ({ t, ...topicStats(t) })).filter(x => x.l > 0).sort((a, b) => b.mem - a.mem);
+  const nextL = LESSONS.find(l => !(S.les[l.id] && S.les[l.id].done));
+  // прогноз повторень на 7 днів
+  const fc = Array.from({ length: 7 }, (_, i) => { const a = i === 0 ? 0 : startOfDay(i), b = startOfDay(i + 1); return lw.filter(w => st(w).d < b && (i === 0 || st(w).d >= a)).length; });
+  const fmx = Math.max(1, ...fc);
+  view.innerHTML = `
+    <div class="card glow">
+      <div class="row sp"><div><div class="mut">Рівень ${L1.id}</div><div class="big">${ls.l}<span class="mut" style="font-size:16px;font-family:var(--body)"> / ${ls.n} слів</span></div></div><div style="font-size:42px">🎯</div></div>
+      <div style="margin-top:12px">${pbar(pct(ls.l, ls.n))}</div>
+      ${others.map(l => { const s = lvStats(l); return `<div class="row" style="margin-top:10px;gap:10px"><b style="font-family:var(--disp);font-size:13px;width:30px">${l.id}</b><div style="flex:1">${pbar(pct(s.l, s.n), 'linear-gradient(90deg,#B6F36B,#3DDC97)', true)}</div><span class="mut" style="font-size:12px;width:64px;text-align:right">${s.l} / ${s.n}</span></div>`; }).join('')}
+      <div class="btns">${due ? `<button class="btn" data-go="review">🔁 Повторити ${due}</button>` : ''}<button class="btn ${due ? 'sec2' : ''}" data-go="words">＋ Нові слова</button></div>
+    </div>
+    <div class="card">
+      <div class="row sp"><h2 style="margin:0">Сьогодні</h2><span class="mut">нових: ${S.day.nw} з ${S.goal}</span></div>
+      <div style="margin-top:10px">${pbar(pct(S.day.nw, S.goal), 'linear-gradient(90deg,#B6F36B,#3DDC97)')}</div>
+      <div class="row sp" style="margin-top:10px"><span class="mut">Ціль нових слів на день</span>
+        <span class="row" style="gap:6px"><button class="chip" data-a="goal" data-v="-5">−</button><b>${S.goal}</b><button class="chip" data-a="goal" data-v="5">＋</button></span></div>
+    </div>
+    <div class="card">
+      <h2>Пам’ять за кривою Еббінгауза</h2>
+      <div class="chart">${curveSvg()}</div>
+      <div class="mut" style="margin-top:6px">Сіра лінія — як швидко забувається слово без повторень. Кольорова — твої повторення: кожне вчасне повторення робить спад повільнішим, а наступний інтервал довшим.</div>
+      <div class="stats"><div><b>${Math.round(mem)}%</b><span>зараз у пам’яті</span></div><div><b>${strong}</b><span>міцно (14+ днів)</span></div><div><b>${due}</b><span>чекають повтору</span></div></div>
+      <div class="sec" style="margin:16px 2px 0">Повторення на 7 днів</div>
+      <div class="fc">${fc.map((n, i) => `<div><span>${n || ''}</span><i style="height:${Math.round(n / fmx * 46)}px;${i === 0 ? 'background:var(--coral)' : ''}"></i>${i === 0 ? 'сьог.' : ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][new Date(Date.now() + i * DAY).getDay()]}</div>`).join('')}</div>
+    </div>
+    ${tps.length ? `<div class="card"><h2>Де ти орієнтуєшся найкраще</h2>
+      ${tps.slice(0, 3).map(x => topicMini(x, '💪')).join('')}
+      ${tps.length > 3 ? `<div class="sec" style="margin:14px 2px 8px">Підтягнути</div>${tps.slice(-2).reverse().filter(x => !tps.slice(0, 3).includes(x)).map(x => topicMini(x, '🧩')).join('')}` : ''}
+      <div class="mut" style="margin-top:6px">Відсоток — скільки слів теми зараз у пам’яті з урахуванням забування.</div></div>` : ''}
+    <div class="card"><div class="row sp"><h2 style="margin:0">Правила</h2><span class="mut">${LESSONS.filter(l => S.les[l.id] && S.les[l.id].done).length} з ${LESSONS.length}</span></div>
+      <div style="margin-top:10px">${pbar(pct(LESSONS.filter(l => S.les[l.id] && S.les[l.id].done).length, LESSONS.length), 'linear-gradient(90deg,#FFC857,#FF7A8A)')}</div>
+      ${nextL ? `<button class="btn sec2" style="margin-top:12px" data-a="lesson" data-id="${nextL.id}">${nextL.icon} Далі: ${esc(nextL.title)}</button>` : '<div class="mut" style="margin-top:10px">Усі уроки пройдено 🎉</div>'}</div>
+    <div class="card"><h2>Дані</h2>
+      <div class="mut">Прогрес зберігається лише на цьому телефоні. Роби резервну копію час від часу.</div>
+      <div class="btns"><button class="btn sec2" data-a="export">⬇ Копія</button><button class="btn sec2" data-a="import">⬆ Відновити</button></div>
+      ${LANG === 'en' ? '<button class="btn sec2" style="margin-top:8px" data-a="oldimp">Перенести зі старого «Словника А1»</button>' : ''}
+    </div>`;
+};
+function startOfDay(i){ const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() + i * DAY; }
+function topicMini(x, ic){
+  return `<button class="tp" style="--h:${x.t.hue};padding:10px;margin-bottom:8px" data-a="topic" data-id="${x.t.id}"><div class="em" style="width:38px;height:38px;font-size:20px">${x.t.em}</div>
+    <div class="tx"><div class="nm" style="font-size:14px;margin-bottom:4px">${esc(x.t.name)}</div>${pbar(x.mem, x.t.hue, true)}</div><span>${ic}</span></button>`;
+}
+function curveSvg(){
+  // Модель: після кожного повторення пам'ять спадає повільніше. Показуємо перші 5 повторень за 30 днів.
+  const Wd = 320, H = 130, X = d => 26 + d / 30 * (Wd - 34), Y = r => 10 + (1 - r) * (H - 30);
+  const rev = [0]; let tt = 0; for (let s = 1; s <= 6 && tt < 30; s++){ tt += INT[s - 1] / DAY; rev.push(tt); }
+  let pts = [];
+  for (let k = 0; k < rev.length; k++){
+    const a = rev[k], b = Math.min(30, rev[k + 1] ?? 30), S0 = stab(k + 1) / DAY;
+    for (let d = a; d <= b + 1e-9; d += Math.max(.02, (b - a) / 40)) pts.push([X(d), Y(Math.exp(-(d - a) / S0))]);
+    if (rev[k + 1] != null && rev[k + 1] <= 30) pts.push([X(rev[k + 1]), Y(1)]);
+    if (b >= 30) break;
+  }
+  const raw = Array.from({ length: 61 }, (_, i) => { const d = i / 2; return [X(d), Y(Math.exp(-d / .9))]; });
+  const P = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${Wd} ${H}" aria-label="Крива забування">
+    <defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#8B7CFF"/><stop offset="1" stop-color="#3DD6F5"/></linearGradient></defs>
+    ${[1, .5, 0].map(r => `<line x1="26" x2="${Wd - 8}" y1="${Y(r)}" y2="${Y(r)}" stroke="#28345A" stroke-width="1"/><text x="2" y="${Y(r) + 4}" fill="#6F7BA3" font-size="10">${r * 100}%</text>`).join('')}
+    ${[0, 7, 14, 30].map(d => `<text x="${X(d) - 6}" y="${H - 4}" fill="#6F7BA3" font-size="10">${d}д</text>`).join('')}
+    <polyline points="${P(raw)}" fill="none" stroke="#6F7BA3" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <polyline points="${P(pts)}" fill="none" stroke="url(#cg)" stroke-width="2.6" stroke-linejoin="round"/>
+    ${rev.filter(d => d <= 30).map(d => `<circle cx="${X(d)}" cy="${Y(1)}" r="3.5" fill="#3DD6F5"/>`).join('')}
+  </svg>`;
+}
+
+/* ================= СЛОВА ================= */
+let curLv = 'A1';
+SCREENS.words = () => {
+  title('Слова');
+  const L = LV.find(l => l.id === curLv);
+  let h = `<div class="sec" style="margin-top:4px">Рівні</div>`;
+  h += LV.map(l => { const s = lvStats(l); const ok = s.n > 0;
+    return `<button class="card lv ${ok ? '' : 'lock'}" style="display:block;width:100%;text-align:left${l.id === curLv ? ';border-color:var(--violet)' : ''}" data-a="lv" data-id="${l.id}" ${ok ? '' : 'disabled'}>
+      <div class="top"><b>${esc(l.name)}</b><span class="mut">${ok ? `${s.l} / ${s.n}` : '🔒 скоро'}</span></div>${pbar(ok ? pct(s.l, s.n) : 0)}</button>`; }).join('');
+  h += `<div class="sec">Теми · ${esc(L.id)}</div>`;
+  h += L.topics.map(t => { const x = topicStats(TOP[t.id]);
+    return `<button class="tp" style="--h:${t.hue}" data-a="topic" data-id="${t.id}"><div class="em">${t.em}</div><div class="tx"><div class="nm">${esc(t.name)}</div>
+      ${pbar(x.p, t.hue, true)}<div class="mm"><span>вивчено ${x.l} з ${x.n}</span><span>у пам’яті ${Math.round(x.mem)}%</span></div></div></button>`; }).join('');
+  view.innerHTML = h;
+};
+SCREENS.topic = ({ id }) => {
+  const t = TOP[id]; title(t.em + ' ' + t.name);
+  const x = topicStats(t), fresh = uniq(t.words).filter(w => !learned(w));
+  let h = `<div class="card" style="--h:${t.hue}">${pbar(x.p, t.hue)}<div class="row sp mut" style="margin-top:8px"><span>вивчено ${x.l} з ${x.n}</span><span>у пам’яті ${Math.round(x.mem)}%</span></div>
+    <div class="btns">${fresh.length ? `<button class="btn" data-a="learn" data-id="${id}">＋ Вчити ${Math.min(5, fresh.length)} нових</button>` : '<div class="mut">Усі слова теми вже в повторенні 🎉</div>'}</div></div>`;
+  t.subs.forEach((s, si) => {
+    const ws = t.words.filter(w => w.sub === si);
+    const nf = ws.filter(w => !learned(w)).length;
+    h += `<div class="row sp" style="--h:${t.hue}"><div class="subh">${esc(s.name)}</div>${nf ? `<button class="chip" data-a="learn" data-id="${id}" data-sub="${si}">вчити ${Math.min(5, nf)}</button>` : ''}</div>
+      <div class="card" style="padding:4px 14px">${ws.map(w => wordRow(w)).join('')}</div>`;
+  });
+  view.innerHTML = h;
+};
+function stageColor(w){
+  const x = st(w); if (!x) return 'var(--line)';
+  const r = R(w); return r > .8 ? 'var(--green)' : r > .6 ? 'var(--amber)' : 'var(--coral)';
+}
+function wordRow(w){ const v = V(w);
+  return `<button class="wr" data-a="word" data-en="${esc(w.en)}"><span class="e">${v.em}</span><span class="t"><b>${esc(w.en)}</b><div>${esc(v.ua)}</div></span><span class="dot" style="background:${stageColor(w)}"></span></button>`; }
+function wordCard(w, reveal = true){
+  const v = V(w);
+  const modeL = { a: '🧠 асоціація', c: '🤝 знайоме слово', p: '🧩 вчиться фразою' }[w.mode] || '';
+  return `<div class="card wc"><div class="em">${v.em}</div><div class="en">${esc(w.en)}</div>
+    <div class="ipa">/${esc(w.ipa)}/ · ${esc(v.say)}</div>
+    <button class="say" data-a="say" data-t="${esc(w.en)}" aria-label="Послухати">🔊</button>
+    <div class="${reveal ? '' : 'hidden'}" id="rev"><div class="ua">${esc(v.ua)}</div>
+      ${v.as ? `<div class="assoc">${esc(v.as).replace(/\*(.+?)\*/g, '<b>$1</b>')}</div>` : ''}
+      ${modeL ? `<span class="badge">${modeL}</span>` : ''}${st(w) ? `<span class="badge">у пам’яті ${Math.round(R(w) * 100)}% · повтор ${st(w).d <= Date.now() ? 'зараз' : 'через ' + fmtIv(st(w).d - Date.now())}</span>` : ''}
+      ${w.links.length ? `<div class="lnk">${w.links.map(l => `<span>${l.ty === 'r' ? '⚠️ не плутай' : '🔗'} <b>${esc(l.en)}</b> — ${esc(l.ua)}</span>`).join('')}</div>` : ''}</div></div>`;
+}
+SCREENS.word = ({ en }) => {
+  const w = WBY[en]; title(w.en);
+  view.innerHTML = wordCard(w) + (learned(w)
+    ? `<button class="btn sec2" data-a="reset" data-en="${esc(en)}">Почати це слово заново</button>`
+    : `<div class="btns"><button class="btn sec2" data-a="wknow" data-en="${esc(en)}">Вже знаю</button><button class="btn" data-a="wadd" data-en="${esc(en)}">У повторення</button></div>`);
+  speak(w.en);
+};
+
+/* ---------- Нові слова ---------- */
+let LS = null;
+SCREENS.learn = () => {
+  const w = LS.list[LS.i];
+  if (!w){ title('Готово'); view.innerHTML = `<div class="card wc"><div class="em">🎉</div><h3>+${LS.list.length} слів у пам’яті</h3>
+    <div class="mut">Перше повторення — через 20 хвилин. Саме тоді крива забування падає найшвидше, тож повтор зараз закріпить слова найкраще.</div></div>
+    <button class="btn" data-a="topic" data-id="${LS.tid}">До теми</button>`; return; }
+  title(TOP[LS.tid].name);
+  view.innerHTML = `<div class="ctr">${LS.i + 1} з ${LS.list.length}</div>${wordCard(w)}
+    <div class="btns"><button class="btn sec2" data-a="lknow">Вже знаю<small>повтор через 7 дн.</small></button><button class="btn" data-a="lgot">Запам’ятав<small>повтор через 20 хв</small></button></div>`;
+  speak(w.en);
+};
+
+/* ---------- Повторення ---------- */
+let RS = null;
+SCREENS.review = () => {
+  title('Повторення');
+  if (!RS || RS.done){ RS = { list: dueList().slice(0, 30), i: 0, show: false, ok: 0, done: false }; }
+  const w = RS.list[RS.i];
+  if (!w){
+    const nx = uniq(W).filter(learned).map(w => st(w).d).sort((a, b) => a - b)[0];
+    view.innerHTML = `<div class="card wc"><div class="em">${RS.list.length ? '✅' : '😌'}</div><h3>${RS.list.length ? `Повторено ${RS.list.length}` : 'Зараз нічого повторювати'}</h3>
+      <div class="mut">${nx ? `Наступне повторення через ${fmtIv(Math.max(0, nx - Date.now()))}.` : 'Вивчи нові слова в розділі «Слова».'}</div></div>
+      <button class="btn" data-go="words">＋ Нові слова</button>`;
+    RS.done = true; return;
+  }
+  view.innerHTML = `<div class="ctr">${RS.i + 1} з ${RS.list.length} · згадай значення</div>${wordCard(w, RS.show)}
+    ${RS.show ? `<div class="btns"><button class="btn bad" data-a="g" data-g="again">Не згадав<small>${fmtIv(nextIv(w, 'again'))}</small></button>
+      <button class="btn mid" data-a="g" data-g="hard">Важко<small>${fmtIv(nextIv(w, 'hard'))}</small></button>
+      <button class="btn ok" data-a="g" data-g="good">Згадав<small>${fmtIv(nextIv(w, 'good'))}</small></button></div>`
+      : `<button class="btn" data-a="show">Показати</button>`}`;
+  if (!RS.show) speak(w.en);
+};
+
+/* ================= ПРАКТИКА ================= */
+const EXS = [
+  { id: 'tenses', em: '⏱️', h: '#8B7CFF', n: 'Слово через часи', d: 'Випадкове слово — чек-лист усіх часів, форм і осіб. Складаєш речення сам, відповідь відкриваєш, коли готовий' },
+  { id: 'there', em: '🏠', h: '#3DDC97', n: 'There is / There are', d: 'Опиши картинку реченням зі словами, які ти вивчив' },
+  { id: 'compare', em: '🏆', h: '#B6F36B', n: 'Порівняння', d: 'Постав прикметник у потрібну форму: taller, the best…' },
+  { id: 'dict', em: '🎧', h: '#3DD6F5', n: 'Диктант на слух', d: 'Почуй слово — напиши його' },
+  { id: 'emoji', em: '🖼️', h: '#FFC857', n: 'Картинка → слово', d: 'Впізнай слово за образом, без перекладу' },
+];
+const DRL = () => LG.drill;
+const tensesOn = () => LESSONS.filter(l => l.tense && S.les[l.id] && S.les[l.id].done).map(l => l.tense);
+SCREENS.practice = () => {
+  title('Практика');
+  const lw = uniq(W).filter(learned).length, tn = tensesOn();
+  view.innerHTML = `<div class="card"><div class="row sp"><span>Лише вивчені слова</span><button class="chip ${S.only ? 'on' : ''}" data-a="only">${S.only ? 'так' : 'ні, весь словник'}</button></div>
+      <div class="mut" style="margin-top:6px">Вивчено слів: ${lw}. ${lw < 10 ? 'Поки слів мало — де не вистачить, візьму зі словника.' : ''}</div></div>
+    ${EXS.filter(x => LG.exs.includes(x.id)).map(x => `<button class="exc" style="--h:${x.h}" data-a="ex" data-id="${x.id}"><div class="em">${x.em}</div><div><b>${x.n}</b><span>${x.d}</span></div></button>`).join('')}`;
+};
+// Пул слів для вправ
+function pool(filter, min){
+  const all = uniq(W).filter(filter), l = all.filter(learned);
+  return (S.only && l.length >= min) ? l : all;
+}
+
+/* ---------- Генератори завдань ---------- */
+const SUBJ = ['I', 'you', 'he', 'she', 'we', 'they'], POSS = { I: 'my', you: 'your', he: 'his', she: 'her', we: 'our', they: 'their' };
+const third = s => s === 'he' || s === 'she';
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+function s3(v){
+  const [h, ...r] = v.split(' '); let x;
+  if (h === 'have') x = 'has'; else if (/(s|sh|ch|x|o|z)$/.test(h)) x = h + 'es'; else if (/[^aeiou]y$/.test(h)) x = h.slice(0, -1) + 'ies'; else x = h + 's';
+  return [x, ...r].join(' ');
+}
+function tenseTask(v, tense, kind){
+  const [v2, comp0, stat] = VERBS[v], s = rnd(SUBJ), c = comp0.replace('{p}', POSS[s]);
+  const tm = { present: stat ? '' : rnd(['every day', 'every week', 'on Sundays']), past: stat ? 'last year' : rnd(['yesterday', 'last week', 'two days ago']), future: stat ? 'next year' : rnd(['tomorrow', 'next week', 'next year']) }[tense];
+  const S0 = s === 'I' ? 'I' : s, Sc = cap(s), tail = [c, tm].filter(Boolean);
+  let tok, dis, q = kind === '?';
+  const wrong2 = v.split(' ')[0] + 'ed' + (v.includes(' ') ? ' ' + v.split(' ').slice(1).join(' ') : '');
+  if (tense === 'present'){
+    const aux = third(s) ? 'does' : 'do', vv = third(s) ? s3(v) : v;
+    if (kind === '+'){ tok = [Sc, vv, ...tail]; dis = [third(s) ? v : s3(v), third(s) ? 'is' : 'am']; }
+    if (kind === '-'){ tok = [Sc, aux === 'does' ? 'doesn’t' : 'don’t', v, ...tail]; dis = [aux === 'does' ? 'don’t' : 'doesn’t', s3(v)]; }
+    if (q){ tok = [cap(aux), S0, v, ...tail]; dis = [aux === 'does' ? 'Do' : 'Does', s3(v)]; }
+  } else if (tense === 'past'){
+    if (kind === '+'){ tok = [Sc, v2, ...tail]; dis = [v, wrong2, 'did']; }
+    if (kind === '-'){ tok = [Sc, 'didn’t', v, ...tail]; dis = [v2, 'doesn’t']; }
+    if (q){ tok = ['Did', S0, v, ...tail]; dis = [v2, 'Do']; }
+  } else {
+    if (kind === '+'){ tok = [Sc, 'will', v, ...tail]; dis = ['to', s3(v)]; }
+    if (kind === '-'){ tok = [Sc, 'won’t', v, ...tail]; dis = ['don’t', v2]; }
+    if (q){ tok = ['Will', S0, v, ...tail]; dis = ['Do', s3(v)]; }
+  }
+  const kn = { '+': 'ствердження', '-': 'заперечення', '?': 'питання' }[kind];
+  return { type: 'tiles', head: `${{ present: 'Present', past: 'Past', future: 'Future' }[tense]} Simple · ${kn}`,
+    prompt: `Дієслово <b>${esc(v)}</b>, підмет <b>${esc(s)}</b>${tm ? `, час: <b>${esc(tm)}</b>` : ''}`, tok, dis, q };
+}
+function genTenses(){
+  const vs = pool(w => VERBS[w.en], 1).map(w => w.en);
+  const v = rnd(vs.length ? vs : Object.keys(VERBS));
+  let tn = tensesOn(); if (!tn.length) tn = ['present'];
+  const items = []; for (const t of ['present', 'past', 'future']) if (tn.includes(t)) for (const k of ['+', '-', '?']) items.push(tenseTask(v, t, k));
+  const w = WBY[v];
+  return { title: `Слово «${v}» через часи`, intro: w ? `${V(w).em} <b>${esc(v)}</b> /${esc(w.ipa)}/` : '', items };
+}
+const PLACE_UA = { fridge: 'у холодильнику 🧊', table: 'на столі 🍽️', room: 'у кімнаті 🛋️', bag: 'у сумці 👜', park: 'у парку 🌳', street: 'на цій вулиці 🏘️', class: 'у класі 🏫', city: 'у місті 🏙️' };
+function thereTask(){
+  const ns = pool(w => NOUNS[w.en], 4).map(w => w.en), n = rnd(ns.length ? ns : Object.keys(NOUNS).filter(x => WBY[x]));
+  const [pl, plural, u] = NOUNS[n], place = PLACES[pl], em = WBY[n] ? V(WBY[n]).em : '📦';
+  const an = /^[aeiou]/i.test(n) ? 'an' : 'a', pln = plural || n + 's';
+  const kind = rnd(u ? ['+', '-', '?'] : ['+1', '+n', '-1', '-n', '?1', '?n']);
+  let tok, dis, q = kind.startsWith('?'), pic, num;
+  if (u){
+    if (kind === '+'){ tok = ['There', 'is', 'some', n, place]; dis = ['are', 'a']; pic = em; }
+    if (kind === '-'){ tok = ['There', 'isn’t', 'any', n, place]; dis = ['aren’t', 'a']; pic = '🚫 ' + em; }
+    if (q){ tok = ['Is', 'there', 'any', n, place]; dis = ['Are', 'a']; pic = '❓ ' + em; }
+  } else {
+    num = rnd(NUMS);
+    if (kind === '+1'){ tok = ['There', 'is', an, n, place]; dis = ['are', an === 'a' ? 'an' : 'a', pln]; pic = em; }
+    if (kind === '+n'){ tok = ['There', 'are', num, pln, place]; dis = ['is', n]; pic = em.repeat(Math.min(5, NUMS.indexOf(num) + 2)) + (NUMS.indexOf(num) > 3 ? '…' : ''); }
+    if (kind === '-1'){ tok = ['There', 'isn’t', an, n, place]; dis = ['aren’t', pln]; pic = '🚫 ' + em; }
+    if (kind === '-n'){ tok = ['There', 'aren’t', 'any', pln, place]; dis = ['isn’t', n]; pic = '🚫 ' + em + em; }
+    if (kind === '?1'){ tok = ['Is', 'there', an, n, place]; dis = ['Are', pln]; pic = '❓ ' + em; }
+    if (kind === '?n'){ tok = ['Are', 'there', 'any', pln, place]; dis = ['Is', n]; pic = '❓ ' + em + em; }
+  }
+  const kn = q ? 'питання' : kind.startsWith('-') ? 'заперечення' : 'ствердження';
+  return { type: 'tiles', head: `There is / are · ${kn}`, pic, prompt: `${q ? 'Запитай, чи є' : kind.startsWith('-') ? 'Скажи, що немає' : 'Скажи, що є'} ${num && kind === '+n' ? `<b>${num}</b> ` : ''}${PLACE_UA[pl]}`, tok, dis, q };
+}
+function adjForms(a){
+  if (ADJ_IRR[a]) return ADJ_IRR[a];
+  if (ADJ_MORE.includes(a)) return ['more ' + a, 'most ' + a];
+  if (a.endsWith('e')) return [a + 'r', a + 'st'];
+  if (/[^aeiou]y$/.test(a)) return [a.slice(0, -1) + 'ier', a.slice(0, -1) + 'iest'];
+  if (ADJ_DOUBLE.includes(a)) return [a + a.slice(-1) + 'er', a + a.slice(-1) + 'est'];
+  return [a + 'er', a + 'est'];
+}
+function compareTask(){
+  const as = pool(w => ADJ_LIST.includes(w.en), 4).map(w => w.en), a = rnd(as.length ? as : ADJ_LIST.filter(x => WBY[x]));
+  const [c, s] = adjForms(a), sup = Math.random() < .5, ppl = ADJ_PEOPLE.includes(a);
+  const n = ADJ_THINGS[a] || 'one';
+  let sent;
+  if (ppl) sent = sup ? `Anna is ___ girl in the class.` : `Tom is ___ than his brother.`;
+  else sent = sup ? `This is ___ ${n} in the ${n === 'mountain' ? 'country' : 'city'}.` : `This ${n} is ___ than that one.`;
+  const ans = sup ? 'the ' + s : c;
+  return { type: 'type', head: sup ? 'Найвищий ступінь (superlative)' : 'Вищий ступінь (comparative)', prompt: `${esc(sent).replace('___', '<b>_____</b>')}<br><span class="mut">(${esc(a)})</span>`,
+    answers: [ans], full: sent.replace('___', ans), em: WBY[a] ? V(WBY[a]).em : '' };
+}
+function dictTask(list){
+  const w = rnd(list);
+  return { type: 'dict', head: 'Диктант', w, answers: [w.en] };
+}
+function emojiTask(list){
+  const w = rnd(list), others = shuffle(list.filter(x => x.en !== w.en && V(x).em !== V(w).em)).slice(0, 3);
+  return { type: 'choice', head: 'Картинка → слово', pic: V(w).em, prompt: 'Яке слово тут зображено?', o: shuffle([w, ...others].map(x => x.en)), a: w.en, w };
+}
+function genSession(id){
+  if (id === 'tenses') return genTenses();
+  if (id === 'there') return { title: 'There is / There are', items: Array.from({ length: 8 }, thereTask) };
+  if (id === 'compare') return { title: 'Ступені порівняння', items: Array.from({ length: 8 }, compareTask) };
+  const list = pool(w => w.mode !== 'p' && (LANG === 'pt' || !/\s/.test(w.en)) && w.en.length > 1, 6);
+  if (id === 'dict') return { title: 'Диктант на слух', items: shuffle(list).slice(0, 10).map(w => dictTask([w])) };
+  return { title: 'Картинка → слово', items: shuffle(list).slice(0, 10).map(w => emojiTask([w, ...shuffle(list).slice(0, 12)])) };
+}
+
+/* ---------- Слово через часи: чек-лист ---------- */
+let CK = null;
+function ckPick(){
+  const DR = DRL(), want = S.dtype || 'all';
+  const ok = w => { const k = DR.kind(w.en); return k && (want === 'all' || (want === 'verb' ? k === 'verb' : k !== 'verb')); };
+  const list = pool(ok, 1), w = rnd(list.length ? list : uniq(W).filter(ok));
+  CK = w ? { en: w.en, k: DR.kind(w.en), open: DR.tenses[0].id, done: {} } : null;
+}
+SCREENS.tcheck = () => {
+  title('Слово через часи');
+  const DR = DRL();
+  if (!CK) ckPick();
+  const flt = `<div class="chips" style="margin-bottom:12px">${[['all', 'Будь-яке слово'], ['verb', '⚙️ Лише дієслова'], ['other', 'Без дієслова']].map(([v, l]) => `<button class="chip ${(S.dtype || 'all') === v ? 'on' : ''}" data-a="dtype" data-v="${v}">${l}</button>`).join('')}</div>`;
+  if (!CK){ view.innerHTML = flt + `<div class="card mut">Немає підходящих слів. Вивчи кілька слів у розділі «Слова».</div>`; return; }
+  const w = WBY[CK.en], v = V(w), K = DR.kinds[CK.k], subs = DR.subjects(CK.en, CK.k);
+  const total = DR.tenses.length * DR.forms.length * subs.length, done = Object.keys(CK.done).length;
+  let h = flt + `<div class="card wc" style="padding:16px">
+      <div class="row" style="justify-content:center;gap:12px"><span style="font-size:40px">${v.em}</span><div style="text-align:left"><div class="en" style="font-size:26px">${esc(w.en)}</div><div class="mut">/${esc(w.ipa)}/ · ${esc(v.ua)}</div></div>
+      <button class="say" style="margin:0" data-a="say" data-t="${esc(w.en)}" aria-label="Послухати">🔊</button></div>
+      <div class="kindb" style="--k:${K.col}"><b>${K.tag}</b><div>${esc(K.d)}</div></div>
+      <button class="btn sec2" style="margin-top:12px" data-a="cknew">🎲 Інше слово</button></div>
+    <div class="card" style="padding:12px 14px"><div class="row sp mut" style="margin-bottom:6px"><span>Склади речення сам, потім відкрий відповідь</span><span>${done} / ${total}</span></div>${pbar(pct(done, total))}</div>`;
+  for (const T of DR.tenses){
+    const n = DR.forms.length * subs.length, d = Object.keys(CK.done).filter(k => k.startsWith(T.id + '|')).length, open = CK.open === T.id;
+    h += `<button class="acc ${open ? 'on' : ''}" data-a="ckopen" data-t="${T.id}"><div><b>${esc(T.name)}</b><span>${esc(T.hint)}</span></div><span class="cnt">${d}/${n} ${open ? '▾' : '▸'}</span></button>`;
+    if (!open) continue;
+    h += `<div class="card" style="padding:6px 14px 12px">`;
+    for (const [f, fl] of DR.forms){
+      h += `<div class="row sp" style="margin:12px 0 4px"><div class="subh" style="margin:0;--h:${K.col}">${f === '+' ? '✔︎' : f === '-' ? '✖︎' : '?'} ${esc(fl)}</div><button class="chip" data-a="ckall" data-t="${T.id}" data-f="${f}">відкрити всі</button></div>`;
+      for (const s of subs){
+        const key = `${T.id}|${f}|${s}`, on = CK.done[key];
+        h += `<div class="ck ${on ? 'on' : ''}"><div class="row sp"><div class="q"><b>${esc(s)}</b> <span>${esc(fl)}</span></div>
+          ${on ? `<button class="say" style="margin:0;width:36px;height:36px;font-size:15px" data-a="say" data-t="${esc(DR.sentence(CK.en, CK.k, T.id, f, s))}" aria-label="Послухати">🔊</button>` : `<button class="chip" data-a="ckdone" data-k="${esc(key)}">Склав ✓</button>`}</div>
+          ${on ? `<div class="ckans">${esc(DR.sentence(CK.en, CK.k, T.id, f, s))}</div>` : ''}</div>`;
+      }
+    }
+    h += `</div>`;
+  }
+  view.innerHTML = h;
+};
+
+/* ---------- Сесія вправ ---------- */
+let XS = null;
+SCREENS.ex = ({ id }) => {
+  if (!XS || XS.id !== id) XS = { id, ...genSession(id), i: 0, ok: 0, built: [], res: null };
+  title(XS.title);
+  const it = XS.items[XS.i];
+  if (!it){
+    activity(); save();
+    const p = Math.round(XS.ok / XS.items.length * 100);
+    view.innerHTML = `<div class="card wc"><div class="em">${p >= 80 ? '🏆' : p >= 50 ? '👍' : '💪'}</div><h3>${XS.ok} з ${XS.items.length}</h3>${pbar(p)}
+      <div class="mut" style="margin-top:10px">${p >= 80 ? 'Чудово!' : 'Ще раз — і буде краще.'}</div></div>
+      <div class="btns"><button class="btn sec2" data-go="practice">До вправ</button><button class="btn" data-a="exagain">Ще раз</button></div>`;
+    return;
+  }
+  const top = `<div class="ctr">${XS.i + 1} з ${XS.items.length}</div>${XS.i === 0 && XS.intro ? `<div class="card" style="text-align:center;font-size:18px">${XS.intro}</div>` : ''}`;
+  let h = '';
+  if (it.type === 'tiles'){
+    if (!it.pool) it.pool = shuffle([...new Set([...it.tok, ...it.dis.filter(d => d && !it.tok.includes(d))])]);
+    const built = XS.built.map(i => it.pool[i]);
+    h = `<div class="card"><div class="task">${esc(it.head)}</div>${it.pic ? `<div class="pic">${it.pic}</div>` : ''}<div class="prompt">${it.prompt}</div>
+      <div class="ans ${XS.res === true ? 'ok' : XS.res === false ? 'no' : ''}">${built.map((t, k) => `<button class="tile in" data-a="untile" data-k="${k}" ${XS.res != null ? 'disabled' : ''}>${esc(t)}</button>`).join('')}${built.length ? `<span style="font-weight:700;font-size:18px">${it.q ? '?' : '.'}</span>` : '<span class="mut">Натискай слова, щоб скласти речення</span>'}</div>
+      <div class="tiles">${it.pool.map((t, i) => `<button class="tile ${XS.built.includes(i) ? 'used' : ''}" data-a="tile" data-i="${i}" ${XS.built.includes(i) || XS.res != null ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>
+      ${fbHtml(it.tok.join(' ') + (it.q ? '?' : '.'))}</div>`;
+  } else if (it.type === 'type' || it.type === 'dict'){
+    h = `<div class="card"><div class="task">${esc(it.head)}</div>${it.type === 'dict' ? `<div style="text-align:center;margin:10px 0"><button class="say" style="width:72px;height:72px;font-size:30px" data-a="say" data-t="${esc(it.w.en)}">🔊</button><button class="say" style="margin-left:10px" data-a="slow" data-t="${esc(it.w.en)}" aria-label="Повільно">🐢</button></div>`
+      : `${it.em ? `<div class="pic">${it.em}</div>` : ''}<div class="prompt">${it.prompt}</div>`}
+      <input class="inp" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${it.type === 'dict' ? 'напиши слово' : 'твоя відповідь'}" ${XS.res != null ? 'disabled' : ''} value="${esc(XS.typed || '')}">
+      ${fbHtml(it.type === 'dict' ? `${V(it.w).em} ${it.w.en} /${it.w.ipa}/` : it.full)}</div>`;
+  } else {
+    h = `<div class="card"><div class="task">${esc(it.head)}</div><div class="pic" style="font-size:72px">${it.pic}</div><div class="prompt" style="text-align:center">${it.prompt}</div>
+      ${it.o.map(o => `<button class="opt ${XS.res != null ? (o === it.a ? 'ok' : o === XS.pick ? 'no' : '') : ''}" data-a="opt" data-v="${esc(o)}" ${XS.res != null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
+  }
+  h += XS.res == null
+    ? (it.type === 'choice' ? '' : `<button class="btn" data-a="check" ${it.type === 'tiles' && !XS.built.length ? 'disabled' : ''}>Перевірити</button>`)
+    : `<button class="btn" data-a="next">Далі</button>`;
+  view.innerHTML = top + h;
+  if (it.type === 'dict' && XS.res == null && !XS.spoken){ XS.spoken = true; speak(it.w.en); }
+  const tin = $('tin'); if (tin && XS.res == null){ tin.oninput = e => XS.typed = e.target.value; tin.onkeydown = e => { if (e.key === 'Enter') check(); }; }
+};
+function fbHtml(right){
+  if (XS.res == null) return '';
+  return XS.res ? `<div class="fb ok">✅ Правильно! <b>${esc(right)}</b></div>` : `<div class="fb no">Правильно: <b>${esc(right)}</b></div>`;
+}
+// Порівняння відповіді: без регістру, наголосів і розділових знаків
+const normA = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '\'').replace(/[?!.,]/g, '').replace(/\s+/g, ' ').trim();
+function check(){
+  const it = XS.items[XS.i]; let ok;
+  if (it.type === 'tiles') ok = XS.built.map(i => it.pool[i]).join(' ') === it.tok.join(' ');
+  else if (it.type === 'choice') ok = XS.pick === it.a;
+  else ok = it.answers.some(a => normA(a) === normA(XS.typed || ''));
+  XS.res = ok; if (ok) XS.ok++;
+  if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(ok ? 12 : [30, 40, 30]);
+  if (it.type === 'tiles') speak(it.tok.join(' ') + (it.q ? '?' : '.'), .95);
+  else if (it.type === 'type') speak(it.full, .95);
+  else if (it.w) speak(it.w.en);
+  render();
+}
+
+/* ================= ПРАВИЛА ================= */
+const lessonOpen = () => true;
+SCREENS.rules = () => {
+  title('Правила');
+  const done = LESSONS.filter(l => S.les[l.id] && S.les[l.id].done).length, curI = LESSONS.findIndex(l => !(S.les[l.id] && S.les[l.id].done));
+  view.innerHTML = `<div class="card glow"><div class="row sp"><h2 style="margin:0">Твій шлях</h2><span class="mut">${done} з ${LESSONS.length}</span></div>
+    <div style="margin-top:10px">${pbar(pct(done, LESSONS.length), 'linear-gradient(90deg,#FFC857,#FF7A8A)')}</div>
+    <div class="mut" style="margin-top:8px">Рекомендований порядок — згори вниз, але відкрити можна будь-який урок. Урок вважається пройденим, коли тест здано на 70%.</div></div>
+    ${LESSONS.map((l, i) => { const d = S.les[l.id], open = lessonOpen(i);
+      return `<button class="ls ${i === curI ? 'cur' : ''}" style="--h:${l.color}" data-a="lesson" data-id="${l.id}" ${open ? '' : 'disabled'}><div class="em">${l.icon}</div>
+        <div class="tx"><b>${i + 1}. ${esc(l.title)}</b><span>${esc(l.sub)}${d && d.best != null ? ` · тест ${d.best}%` : ''}</span></div><span class="st">${d && d.done ? '✅' : open ? '▶️' : '🔒'}</span></button>`; }).join('')}`;
+};
+function block(b){
+  switch (b.t){
+    case 'p': return `<p>${md(b.s)}</p>`;
+    case 'f': return `<div class="fx">${md(b.s)}</div>`;
+    case 'tip': return `<div class="tipb">💡 ${md(b.s)}</div>`;
+    case 'warn': return `<div class="warnb">❗ ${md(b.s)}</div>`;
+    case 'ex': return `<div class="exl"><div class="t"><div>${esc(b.s[0])}</div><div>${esc(b.s[1])}</div></div><button class="say" data-a="say" data-t="${esc(b.s[0])}" aria-label="Послухати">🔊</button></div>`;
+    case 'tbl': return `<table class="tb">${b.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+    case 'snd': return `<div class="snd"><div class="sy">${esc(b.s[0])}</div><div class="t"><b>${esc(b.s[1])}</b> <span class="mut">${esc(b.s[2])}</span><div>${esc(b.s[3])}</div></div><button class="say" data-a="say" data-t="${esc(b.s[1])}" aria-label="Послухати">🔊</button></div>`;
+  }
+  return '';
+}
+SCREENS.lesson = ({ id, step = 0 }) => {
+  const l = LESSONS.find(x => x.id === id); title(l.title);
+  const s = l.steps[step], n = l.steps.length;
+  view.innerHTML = `<div style="--h:${l.color}"><div class="steps">${l.steps.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}<i></i></div>
+    <div class="card lb"><h3>${esc(s.h)}</h3><div style="margin-top:12px">${s.b.map(block).join('')}</div></div>
+    <div class="btns">${step > 0 ? `<button class="btn sec2" data-a="lstep" data-id="${id}" data-s="${step - 1}">‹ Назад</button>` : ''}
+      ${step < n - 1 ? `<button class="btn" data-a="lstep" data-id="${id}" data-s="${step + 1}">Далі ›</button>` : `<button class="btn" data-a="quiz" data-id="${id}">Пройти тест ✍️</button>`}</div></div>`;
+};
+let QS = null;
+SCREENS.quiz = ({ id }) => {
+  const l = LESSONS.find(x => x.id === id); title('Тест · ' + l.title);
+  if (!QS || QS.id !== id) QS = { id, qs: shuffle(l.quiz).map(q => ({ ...q, opts: shuffle(q.o.map((t, i) => ({ t, ok: i === q.a }))) })), i: 0, ok: 0, pick: null };
+  const q = QS.qs[QS.i];
+  if (!q){
+    const p = Math.round(QS.ok / QS.qs.length * 100), pass = p >= 70, prev = S.les[id] || {};
+    S.les[id] = { done: prev.done || pass, best: Math.max(prev.best || 0, p) }; activity(); save();
+    const next = LESSONS[LESSONS.findIndex(x => x.id === id) + 1];
+    view.innerHTML = `<div class="card wc" style="--h:${l.color}"><div class="em">${pass ? '🎉' : '📚'}</div><h3>${QS.ok} з ${QS.qs.length} правильно</h3>${pbar(p, l.color)}
+      <div class="mut" style="margin-top:10px">${pass ? (next ? `Наступний урок: ${esc(next.title)}.` : 'Ти пройшов усі уроки!')  : 'Потрібно 70%. Переглянь урок і спробуй ще раз.'}</div></div>
+      <div class="btns"><button class="btn sec2" data-a="lesson" data-id="${id}">Урок ще раз</button>${pass && next ? `<button class="btn" data-a="lesson" data-id="${next.id}">Далі ›</button>` : `<button class="btn" data-a="quiz" data-id="${id}" data-re="1">Тест ще раз</button>`}</div>`;
+    return;
+  }
+  view.innerHTML = `<div style="--h:${l.color}"><div class="steps">${QS.qs.map((_, i) => `<i class="${i < QS.i ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="card"><div class="task" style="color:${l.color}">Питання ${QS.i + 1} з ${QS.qs.length}</div><div class="prompt" style="font-size:19px;font-weight:600">${esc(q.q)}</div></div>
+    ${q.opts.map((o, i) => `<button class="opt ${QS.pick != null ? (o.ok ? 'ok' : i === QS.pick ? 'no' : '') : ''}" data-a="qopt" data-i="${i}" ${QS.pick != null ? 'disabled' : ''}>${esc(o.t)}</button>`).join('')}
+    ${QS.pick != null ? `<button class="btn" data-a="qnext">Далі</button>` : ''}</div>`;
+};
+
+/* ================= Дії ================= */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a],[data-go]'); if (!el || el.disabled) return;
+  if (el.dataset.go){ tab = el.dataset.go; if (tab === 'review') RS = null; go(tab, {}, true); return; }
+  const a = el.dataset.a, d = el.dataset;
+  switch (a){
+    case 'say': speak(d.t); break;
+    case 'slow': speak(d.t, .55); break;
+    case 'goal': S.goal = clamp(S.goal + +d.v, 5, 50); save(); render(); break;
+    case 'lv': curLv = d.id; render(); break;
+    case 'topic': tab = 'words'; if (stack[0] && stack[0].s !== 'words') stack = [{ s: 'words', p: {} }]; go('topic', { id: d.id }); break;
+    case 'word': go('word', { en: d.en }); break;
+    case 'wknow': case 'wadd': schedule(WBY[d.en], a === 'wknow' ? 'know' : 'new'); toast(a === 'wknow' ? 'Позначено як відоме' : 'Додано в повторення'); render(); break;
+    case 'reset': delete S.w[d.en]; save(); render(); break;
+    case 'learn': {
+      const t = TOP[d.id], ws = uniq(t.words.filter(w => d.sub == null || w.sub === +d.sub)).filter(w => !learned(w)).slice(0, 5);
+      LS = { tid: d.id, list: ws, i: 0 }; go('learn'); break;
+    }
+    case 'lgot': case 'lknow': schedule(LS.list[LS.i], a === 'lknow' ? 'know' : 'new'); LS.i++; render(); scrollTo(0, 0); break;
+    case 'show': RS.show = true; render(); break;
+    case 'g': schedule(RS.list[RS.i], d.g); if (d.g === 'good') RS.ok++; RS.i++; RS.show = false; render(); scrollTo(0, 0); break;
+    case 'only': S.only = !S.only; save(); render(); break;
+    case 'ex': XS = null; if (d.id === 'tenses'){ CK = null; go('tcheck'); } else go('ex', { id: d.id }); break;
+    case 'dtype': S.dtype = d.v; save(); CK = null; render(); break;
+    case 'cknew': CK = null; render(); scrollTo(0, 0); break;
+    case 'ckopen': CK.open = CK.open === d.t ? '' : d.t; render(); break;
+    case 'ckdone': CK.done[d.k] = 1; activity(); save(); render(); speak(d.k && DRL().sentence(CK.en, CK.k, ...d.k.split('|')), .95); break;
+    case 'ckall': DRL().subjects(CK.en, CK.k).forEach(s => CK.done[`${d.t}|${d.f}|${s}`] = 1); render(); break;
+    case 'exagain': { const id = XS.id; XS = null; render(); break; }
+    case 'tile': XS.built.push(+d.i); render(); break;
+    case 'untile': XS.built.splice(+d.k, 1); render(); break;
+    case 'check': check(); break;
+    case 'opt': XS.pick = d.v; check(); break;
+    case 'next': XS.i++; XS.built = []; XS.res = null; XS.typed = ''; XS.pick = null; XS.spoken = false; render(); scrollTo(0, 0); break;
+    case 'lesson': tab = 'rules'; if (stack[0] && stack[0].s !== 'rules') stack = [{ s: 'rules', p: {} }]; go('lesson', { id: d.id, step: 0 }); break;
+    case 'lstep': stack[stack.length - 1].p.step = +d.s; render(); scrollTo(0, 0); break;
+    case 'quiz': QS = null; if (d.re){ render(); } else go('quiz', { id: d.id }); break;
+    case 'qopt': { const q = QS.qs[QS.i]; QS.pick = +d.i; if (q.opts[QS.pick].ok) QS.ok++; if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(q.opts[QS.pick].ok ? 12 : [30, 40, 30]); render(); break; }
+    case 'qnext': QS.i++; QS.pick = null; render(); scrollTo(0, 0); break;
+    case 'export': doExport(); break;
+    case 'import': $('file').click(); break;
+    case 'oldimp': oldImport(); break;
+    case 'oldgo': oldApply(); break;
+    case 'setlang': if (d.id !== LANG){ try { localStorage.setItem('lang', d.id); } catch(e){} location.reload(); } else back(); break;
+  }
+});
+
+/* ================= Дані ================= */
+async function doExport(){
+  const name = `english-${today()}.json`, file = new File([JSON.stringify(S)], name, { type: 'application/json' });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })){ await navigator.share({ files: [file], title: 'Резервна копія English' }); return; } } catch(e){ if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Копію збережено');
+}
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!d || !d.w) throw 0;
+    if (!confirm(`Відновити з копії? Слів у файлі: ${Object.keys(d.w).length}. Поточний прогрес буде замінено.`)) return;
+    S = Object.assign(fresh(), d); save(); render(); toast('Відновлено'); } catch(err){ alert('Це не схоже на копію з цього застосунку.'); }
+};
+function oldImport(){
+  go('oldimp');
+}
+SCREENS.oldimp = () => {
+  title('Зі старого словника');
+  view.innerHTML = `<div class="card"><div class="mut">У старому «Словнику А1» натисни 💾 «Мої дані», скопіюй увесь текст і встав його сюди. Перенесуться позначки «вивчено» і твої правки перекладів та асоціацій.</div>
+    <textarea class="inp" id="oldt" style="margin-top:12px" placeholder='{"learned":[...]}'></textarea>
+    <button class="btn" style="margin-top:10px" data-a="oldgo">Перенести</button></div>`;
+};
+function oldApply(){
+  try {
+    const d = JSON.parse($('oldt').value); let n = 0;
+    (d.learned || []).forEach(en => { if (WBY[en] && !S.w[en]){ S.w[en] = { s: 1, d: Date.now(), l: Date.now() - DAY, n: 1, b: 0 }; n++; } });
+    if (d.edits) for (const en in d.edits){ const o = d.edits[en]; S.edits[en] = { ...(o.ua != null ? { ua: o.ua } : {}), ...(o.as != null ? { as: o.as } : {}), ...(o.em != null ? { em: o.em } : {}), ...(o.say != null ? { say: o.say } : {}) }; }
+    save(); toast(`Перенесено ${n} слів — вони вже чекають у повторенні`); tab = 'review'; RS = null; go('review', {}, true);
+  } catch(e){ alert('Не вдалося прочитати текст. Скопіюй його повністю з вікна «Мої дані».'); }
+}
+
+SCREENS.lang = () => {
+  title('Мова');
+  view.innerHTML = `<div class="mut" style="margin:4px 2px 12px">Для кожної мови свої слова, уроки й окремий прогрес. Перемикай будь-коли.</div>` + Object.values(LANGS).map(l => {
+    let n = 0, all = 0; try { const d = JSON.parse(localStorage.getItem(l.key) || 'null'); n = d && d.w ? Object.keys(d.w).length : 0; } catch(e){}
+    l.levels.forEach(L => L.topics.forEach(t => t.subs.forEach(s => all += s.w.length)));
+    return `<button class="lgc ${l.id === LANG ? 'on' : ''}" data-a="setlang" data-id="${l.id}"><span class="f">${l.flag}</span><span class="t"><b>${l.name}</b><span>${esc(l.sub)} · вивчено ${n} з ${all} слів</span></span>${l.id === LANG ? '✅' : '›'}</button>`;
+  }).join('');
+};
+let tt; function toast(m){ const el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2300); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ['home', 'words', 'practice', 'rules'].includes(stack[stack.length - 1].s)) render(); });
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+window.__app = { S: () => S, W, VERBS, genSession, tenseTask, thereTask, compareTask, adjForms };
+go('home', {}, true);
+})();
+</script>
+</body>
+</html>
